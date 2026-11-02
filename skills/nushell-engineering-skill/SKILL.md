@@ -1,12 +1,10 @@
 ---
 name: nushell-engineering-skill
 description: >-
-  Design, implement, review, and refactor Nushell (.nu) scripts and modules.
-  Covers pipeline composition, structured data, type signatures, module
-  structure, Topiary formatting, nutest testing, NUON, fancy-regex,
-  nu --ide-check, and migration across Nushell 0.100-0.116. Use when writing or
-  reviewing Nushell code, designing script architecture, formatting .nu files,
-  debugging pipelines, or migrating scripts.
+  Use Nushell as a data-flow language, not shell one-liners. Apply when
+  writing, reviewing, or refactoring .nu scripts and modules, designing
+  pipeline structure, formatting .nu files, or migrating across Nushell
+  0.100-0.116.
 ---
 
 # Nushell Engineering Skill
@@ -15,27 +13,15 @@ Use Nushell as a data-flow language, not as a pile of shell one-liners. This
 skill applies when you design, implement, review, or refactor `.nu` scripts,
 modules, and toolkit-style command trees.
 
-The primary goals are:
-
-- pipelines that read as data flow;
-- structured data at the boundary;
-- explicit types and errors;
-- effects isolated at the edge;
-- readable, formatter-stable code;
-- static verification before runtime;
-- no abstractions without a semantic reason.
-
-The principles below explain why these goals matter; the style guide turns them
-into concrete choices.
+Goals: pipelines that read as data flow; structured data at the boundary;
+explicit types and errors; effects isolated at the edge; formatter-stable code;
+static verification before runtime; no abstractions without a semantic reason.
 
 ## Authority and precedence
 
-Apply guidance in this order:
-
-1. The repository's `AGENTS.md`, lint configuration, formatter config, and CI
-   checks.
+1. The repository's `AGENTS.md`, lint config, formatter config, and CI checks.
 2. The Nushell book and the formatter's output.
-3. This skill's engineering and style preferences.
+3. This skill's preferences.
 4. Personal taste.
 
 Do not impose a convention on a repository that has an explicit, working
@@ -44,37 +30,33 @@ formatted result is hard to understand.
 
 ## Principles
 
-1. **The pipeline is the program.** Express work as data flowing through
-   transformations. Prefer `where`, `each`, `update`, and `match` over
-   imperative loops and intermediate variables.
-2. **Keep data structured.** Parse text into tables and records at the boundary
-   and keep it structured until the final output. Reach for `from json`,
-   `from toml`, `parse`, and `split` instead of ad-hoc string surgery.
-3. **Declare types at boundaries.** Give exported commands input/output type
-   signatures, and parse untrusted input once into a shape the rest of the
-   script can trust.
+1. **The pipeline is the program.** Prefer `where`, `each`, `update`, and
+   `match` over imperative loops and intermediate variables.
+2. **Keep data structured.** Parse text into tables and records at the boundary;
+   keep it structured until the final output.
+3. **Declare types at boundaries.** Give exported commands input/output
+   signatures; parse untrusted input once into a shape the rest can trust.
 4. **Effects at the edge.** Keep pure transformations in pipelines; isolate
-   filesystem, subprocess, and terminal effects in thin, explicit wrappers.
-5. **Fail loudly and early.** Use `error make` with `label`, `help`, and `code`.
-   Never swallow an exit code; preserve the child process status.
+   filesystem, subprocess, and terminal effects in thin wrappers.
+5. **Fail loudly and early.** `error make` with `label`, `help`, and `code`;
+   never swallow an exit code.
 6. **Readable over clever.** One transformation per line, no redundant `$in`,
-   names that carry domain meaning. Let the formatter settle layout.
+   domain-meaningful names. Let the formatter settle layout.
 7. **Verify before done.** Run `nu --ide-check` after edits and exercise the
    script, not just its syntax.
 
-## Style guide
+## Cheat sheet
 
-### Command choices
+### Commands
 
 - Filter with `where`, not `filter` (deprecated) or `each { if } | compact`.
-- Use `where $it =~ ...` for list filtering; `where { $in =~ ... }` is noise.
+- `where $it =~ ...` for list filtering; `where { $in =~ ... }` is noise.
 - Dispatch with `match`, not long `if`/`else if` chains.
 - Iterate records with `items {|k v| ...}`.
 - Test membership with `in`, not repeated `or`.
 - Extract optional fields with `get --optional`; it keeps positions aligned.
 - Negate with `!~`, not `not (... =~ ...)`.
-- Skip `each` when a command already accepts `list<string>`: `$list | str trim`,
-  not `$list | each { str trim }`.
+- Skip `each` when a command accepts `list<string>`: `$list | str trim`.
 - Use `par-each --keep-order` when order matters.
 
 ### Pipeline shape
@@ -104,7 +86,6 @@ formatted result is hard to understand.
 ### Flags and formatting
 
 - Spell flags out in code: `save --force`, `print --stderr`, `uniq --count`.
-  Short flags are for the prompt, not for code someone else reads.
 - Declare a short alias (`--force (-f)`) only when the user asks for one.
 - Empty blocks are `{ }`; single-expression closures are `{ expr }`.
 - Records are multi-line without trailing commas.
@@ -113,19 +94,11 @@ formatted result is hard to understand.
 
 ### Errors
 
-```nushell
-error make {
-    msg: "not an even number"
-    label: {text: $"($n) is odd", span: (metadata $n).span}
-    help: "pass a multiple of two"
-    code: "demo::assert::not_even"
-}
-```
-
-`label` underlines the caller's argument, `help` carries the fix, and `code`
-lets callers match. For an error with no source location, use
-`error make --unspanned {msg: "..."}`; the flag and a label are mutually
-exclusive.
+- `error make` with `label` (span underlines the caller's argument), `help` (the
+  fix), and `code` (machine-readable).
+- `error make --unspanned {msg: ...}` when there is no source location; the flag
+  and a label are mutually exclusive.
+- Full example: `references/patterns.md`.
 
 ## Anti-patterns
 
@@ -161,4 +134,6 @@ Flag these unless the repository provides a concrete reason:
 
 - [Nushell book](https://www.nushell.sh/book/)
 - [Nushell cookbook](https://www.nushell.sh/cookbook/)
-- Adapted from the `nushell-prophet/nushell-skills` collection.
+- Adapted from the
+  [`nushell-prophet/nushell-skills`](https://github.com/nushell-prophet/nushell-skills)
+  collection (`nushell-style` 1.116.1), MIT-licensed.
