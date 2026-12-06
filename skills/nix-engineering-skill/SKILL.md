@@ -1,10 +1,9 @@
 ---
 name: nix-engineering-skill
 description: Use Nix as a functional configuration language, not as a bag of convenient wiring tricks.
-disable-model-invocation: false
 ---
 
-# Nix Engineering Skill
+# Nix engineering skill
 
 Use Nix as a functional configuration language, not as a bag of convenient
 wiring tricks. This guidance is useful when designing or reviewing flakes,
@@ -152,6 +151,13 @@ A package namespace may contain derivations, builder functions, helpers, and
 package-set capabilities; the flake `packages` output should normally be the
 projection containing derivations only.
 
+A Home Manager configuration running with `useGlobalPkgs = true` consumes the
+system's `pkgs` universe instead of creating its own. Overlays and other
+`nixpkgs` options declared inside such a Home Manager configuration are ignored
+or rejected; declare overlays where the universe is owned, at the NixOS or
+nix-darwin level. Set `useGlobalPkgs = false` only when a genuinely separate
+universe is required, and accept that its packages then build twice.
+
 Do not assume that every value returned by package discovery is a derivation.
 Builder functions remain package-set capabilities and normally belong in the
 overlay rather than in `packages`.
@@ -240,3 +246,9 @@ premature repository structure
 When a design requires more plumbing than the underlying capability, check
 whether two concepts that should be separate have been coupled accidentally. The
 dependency graph should be visible from the code structure itself.
+
+## Source material
+
+- Overlay-scope guidance adapted from the `nixos-best-practices` skill in
+  `lihaoze123/my-skills` (MIT, author chumeng):
+  <https://github.com/lihaoze123/my-skills>

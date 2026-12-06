@@ -1,12 +1,9 @@
 ---
 name: engineering-principles
 description: Apply domain-first engineering principles when designing, implementing, refactoring, or reviewing software. Use this as a general decision framework across languages and systems; do not use it to expand the user's scope into speculative refactoring.
-metadata:
-  origin: original
-  maintainer: repository-maintainers
 ---
 
-# Engineering Principles
+# Engineering principles
 
 Use these principles to guide engineering decisions, implementation, and review.
 Apply them with judgment: preserve the user's scope and constraints, explain
@@ -53,7 +50,7 @@ checking a list.
   behavior. Improve demonstrated structural defects, but do not use these
   principles to justify unrelated refactoring.
 
-## Further reading
+## References
 
-Read [references/foundations.md](references/foundations.md) when the rationale,
-examples, or source material behind these principles is relevant.
+- [references/foundations.md](references/foundations.md) — rationale, examples,
+  and source material behind these principles; load when relevant.

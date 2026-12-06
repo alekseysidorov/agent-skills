@@ -3,7 +3,7 @@ name: code-as-literature
 description: Shape code, comments, and documentation for human reading pleasure without sacrificing correctness. Use when writing, editing, reviewing, or refactoring source code and technical documentation, especially when an AI-generated result feels mechanical, noisy, or hard to follow.
 ---
 
-# Code as Literature
+# Code as literature
 
 > Code is executed by machines, but read, understood, and changed by people.
 
@@ -154,10 +154,10 @@ uncertainty in the review discussion.
 
 ## 3. Give technical prose a human voice
 
-- State the concrete point early. Avoid ceremonial openings such as “It is
-  important to note that...” or “This section aims to provide...”.
-- Prefer active verbs and specific nouns over nominalizations: “Reject
-  unsupported schemes” rather than “Perform validation of scheme support.”
+- State the concrete point early. Avoid ceremonial openings such as "It is
+  important to note that..." or "This section aims to provide...".
+- Prefer active verbs and specific nouns over nominalizations: "Reject
+  unsupported schemes" rather than "Perform validation of scheme support."
 - Vary sentence length according to the idea. Short sentences provide emphasis;
   longer sentences are justified when they carry an actual explanation.
 - Use causal language (`because`, `so`, `otherwise`, `unless`) when it reveals a
@@ -253,8 +253,8 @@ are created to make a design appear elegant.
 **Compressed cleverness.** An intricate expression saves lines but increases the
 reader's mental working set.
 
-**AI ceremonial prose.** Repeated phrases such as “It is worth noting,” “This
-function is responsible for,” “Ensure proper,” and “seamlessly.”
+**AI ceremonial prose.** Repeated phrases such as "It is worth noting," "This
+function is responsible for," "Ensure proper," and "seamlessly."
 
 **False confidence.** Comments confidently explain design motives that were
 never verified.
@@ -310,7 +310,7 @@ subjective enjoyment still needs direct evaluation with real readers.
 3. **Knuth (1984), _Literate Programming_.** Foundational argument for treating
    programs as explanations addressed to humans; inspiration, not a requirement
    to use WEB-style literate programming. https://doi.org/10.1093/comjnl/27.2.97
-4. **Hu et al. (2022), _Practitioners’ Expectations on Automated Code Comment
+4. **Hu et al. (2022), _Practitioners' Expectations on Automated Code Comment
    Generation_ (ICSE).** Interviews, survey, and literature review showing
    practitioners care about additional information, concision, usage, and design
    rationale. https://doi.org/10.1145/3510003.3510152

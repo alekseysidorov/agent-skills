@@ -1,13 +1,9 @@
 ---
 name: nushell-engineering-skill
-description: >-
-  Use Nushell as a data-flow language, not shell one-liners. Apply when
-  writing, reviewing, or refactoring .nu scripts and modules, designing
-  pipeline structure, formatting .nu files, or migrating across Nushell
-  0.100-0.116.
+description: Use Nushell as a data-flow language, not shell one-liners. Apply when writing, reviewing, or refactoring .nu scripts and modules, designing pipeline structure, formatting .nu files, or migrating across Nushell 0.100-0.116.
 ---
 
-# Nushell Engineering Skill
+# Nushell engineering skill
 
 Use Nushell as a data-flow language, not as a pile of shell one-liners. This
 skill applies when you design, implement, review, or refactor `.nu` scripts,
@@ -115,20 +111,16 @@ Flag these unless the repository provides a concrete reason:
 - helper commands that only rename an existing command;
 - comments that narrate syntax or invent rationale.
 
-## Related skills
-
-- `code-as-literature` — comments, prose, and documentation voice.
-- `engineering-principles` — domain modeling, boundaries, and error design.
-- `nix-engineering-skill` — when the Nushell script is Nix build glue.
-- `lightweight-spec-development` — when the script is part of a larger feature.
-
 ## References
 
-- `references/principles.md` — expanded rationale for each principle.
-- `references/patterns.md` — pipeline composition, command examples, code
-  structure, error construction.
-- `references/formatting.md` — Topiary conventions, spacing, declarations.
-- `references/debugging.md` — `nu --ide-check` for agents, diagnostic parsing.
+- [references/principles.md](references/principles.md) — expanded rationale for
+  each principle.
+- [references/patterns.md](references/patterns.md) — pipeline composition,
+  command examples, code structure, error construction.
+- [references/formatting.md](references/formatting.md) — Topiary conventions,
+  spacing, declarations.
+- [references/debugging.md](references/debugging.md) — `nu --ide-check` for
+  agents, diagnostic parsing.
 
 ## Source material
 
@@ -137,3 +129,10 @@ Flag these unless the repository provides a concrete reason:
 - Adapted from the
   [`nushell-prophet/nushell-skills`](https://github.com/nushell-prophet/nushell-skills)
   collection (`nushell-style` 1.116.1), MIT-licensed.
+
+## Related skills
+
+- `code-as-literature` — comments, prose, and documentation voice.
+- `engineering-principles` — domain modeling, boundaries, and error design.
+- `nix-engineering-skill` — when the Nushell script is Nix build glue.
+- `lightweight-spec-development` — when the script is part of a larger feature.

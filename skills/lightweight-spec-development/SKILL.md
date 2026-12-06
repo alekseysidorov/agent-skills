@@ -1,12 +1,9 @@
 ---
 name: lightweight-spec-development
 description: Use when planning or implementing a meaningful feature whose intent, implementation boundaries, invariants, or acceptance checks should remain available to future humans and agents. Keep the workflow repository-native and low-ceremony; do not use for tiny fixes, obvious refactors, or formatting-only changes.
-metadata:
-  origin: original
-  maintainer: repository-maintainers
 ---
 
-# Lightweight Spec Development
+# Lightweight spec development
 
 Keep feature knowledge close to the repository without introducing a
 specification framework, generated registry, schema, database, or custom CLI.
@@ -72,7 +69,7 @@ During implementation:
 - Preserve important ownership, module-boundary, lifecycle, migration, and
   operational details in `How`.
 - Keep `QA` concrete and observable: describe commands, scenarios, invariants,
-  or recovery checks, not only “tests pass”.
+  or recovery checks, not only "tests pass".
 - Prefer editing an existing relevant document over creating another one.
 
 After implementation:
