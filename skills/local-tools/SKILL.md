@@ -1,6 +1,6 @@
 ---
 name: local-tools
-description: Use when a task needs a CLI tool or script whose availability is uncertain: verify first, fetch on demand with nix, and prefer nushell for scripts. Covers NixOS, macOS with nix, and Windows with WSL.
+description: "Use when a task needs a CLI tool or script whose availability is uncertain: verify first, fetch on demand with nix, and prefer nushell for scripts. Covers NixOS, macOS with nix, and Windows with WSL."
 ---
 
 # Local tools
