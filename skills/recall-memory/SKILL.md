@@ -22,6 +22,9 @@ filter by tag rather than pulling everything.
 An empty result means the fact was never stored; a low score means different
 wording. Use `list_memories` before concluding it is absent.
 
+A question that spans areas needs one recall per area: the store never searches
+across namespaces, so the area with the wrong vocabulary answers with noise.
+
 ## Namespaces
 
 The namespace is the only scope, and a search reads exactly one of them. Pick a
