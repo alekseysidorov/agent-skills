@@ -33,6 +33,9 @@ checking a list.
 7. **Operational correctness is correctness.** A change is incomplete if its
    important behavior cannot be observed, diagnosed, safely operated, and
    reviewed in the resulting system.
+8. **Structure around knowledge, not file size.** A module is a unit of
+   knowledge, not a unit of file size. Keep together what must be understood
+   together; separate what can evolve independently.
 
 ## Applying the principles
 
@@ -49,6 +52,10 @@ checking a list.
 - During review, trace consequences across affected consumers and runtime
   behavior. Improve demonstrated structural defects, but do not use these
   principles to justify unrelated refactoring.
+- Do not split a module merely to make a file shorter. In particular, treat
+  smaller files as no evidence by themselves of a better architecture; split
+  when the concepts have distinct reasons to change or can be understood
+  independently.
 
 ## References
 
