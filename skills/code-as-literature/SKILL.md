@@ -236,9 +236,6 @@ uncertainty in the review discussion.
   longer sentences are justified when they carry an actual explanation.
 - Use causal language (`because`, `so`, `otherwise`, `unless`) when it reveals a
   real dependency.
-- Choose the preposition the verb governs. "Depends on", "consists of",
-  "responsible for", "different from"; do not translate prepositions from
-  another language.
 - Write in one language. If the repository is English, keep comments and docs
   English; mixed-language prompts can leak artifacts from one language into the
   other.

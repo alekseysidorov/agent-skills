@@ -27,8 +27,8 @@ conventions.
 A design document describes the current system. A decision document explains why
 a durable choice was made. Research records evidence before that choice. Work
 context records the path taken. Each fact has one owner: the decision states the
-commitment, the research states the evidence, the journal states the path. Link,
-don't copy.
+commitment, the research states the evidence, the journal (work context) states
+the path. Link, don't copy.
 
 Keep these roles conceptually distinct even when a repository combines some of
 them in one document. Do not create a decision document merely because
@@ -93,11 +93,11 @@ timeless references, runbooks, indexes, or descriptive documentation merely for
 visual uniformity:
 
 ```markdown
-| Field  | Value      |
-| ------ | ---------- |
-| Status | 🩶 Draft   |
-| Date   | 2026-09-30 |
-| Type   | Design     |
+| Field   | Value      |
+| ------- | ---------- |
+| Status  | 🩶 Draft   |
+| Created | 2026-09-30 |
+| Type    | Design     |
 ```
 
 Use `Created` for when the document was written. Use `Date` only for an approval
@@ -107,20 +107,20 @@ normally need no status because their chronology and evidence are the source of
 truth.
 
 When status is appropriate, use the repository's exact status set for that
-document type. Different types may have different lifecycles: a decision can be
-`Draft`, `Approved`, `Superseded`, or `Deprecated`; research can be `Draft`,
-`In progress`, or `Complete`; a journal can be `Recorded`, `In progress`, or
-`Closed`. Do not invent variants such as `Complete` when the vocabulary says
+document type. If the repository has no convention, use these defaults: a
+decision is `Draft`, `Approved`, `Superseded`, or `Deprecated`; research is
+`Draft`, `In progress`, or `Complete`; a journal is `Recorded`, `In progress`,
+or `Closed`. Do not invent variants such as `Complete` when the vocabulary says
 `Closed`. Keep `Status` and `Outcome` separate: a status is a lifecycle state,
 not a result.
 
-When introducing a convention, the default vocabulary is `🩶 Draft`,
-`💛 Review`, `💚 Accepted`, and `💔 Rejected`; preserve an established
-repository vocabulary when one exists. Add only fields that are important for
-that document, such as `Decision`, `Scope`, `Revision`, or `Related`; do not add
-personal authorship or environment-specific metadata by default. Keep metadata
-cells to one sentence; put detail in the body. Do not retroactively rewrite
-journals, runbooks, or research notes merely to make metadata uniform.
+For a document that does not fit those types, the fallback is `🩶 Draft`,
+`💛 Review`, `💚 Accepted`, and `💔 Rejected`. Add only fields that are
+important for that document, such as `Decision`, `Scope`, `Revision`, or
+`Related`; do not add personal authorship or environment-specific metadata by
+default. Keep metadata cells to one sentence; put detail in the body. Do not
+retroactively rewrite journals, runbooks, or research notes merely to make
+metadata uniform.
 
 ## Document lifecycle
 
