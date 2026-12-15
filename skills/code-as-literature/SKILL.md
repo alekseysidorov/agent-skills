@@ -19,29 +19,21 @@ to make code look elegant.
 
 ## When to apply
 
-Use this skill while generating or revising:
-
-- Production code, tests, examples, and configuration.
-- Inline comments, API documentation, READMEs, guides, and design documents.
-- Agent-generated changes that are technically correct but sound or look
-  mechanical.
-
-Adapt to the project's language, formatter, established conventions, and
-audience. Follow local style when it is coherent; do not impose a uniform
-aesthetic across every language or codebase.
+Use this skill for production code, tests, examples, configuration, inline
+comments, API docs, READMEs, guides, and design documents, especially when an
+agent-generated result is technically correct but sounds mechanical. Adapt to
+the project's language, formatter, conventions, and audience; do not impose one
+aesthetic across every codebase.
 
 ## The reader's experience
 
-Optimize three distinct but related qualities:
+Optimize three qualities:
 
-1. **Visual rhythm.** Line breaks, indentation, spacing, and grouping should
-   reveal the underlying structure. White space is punctuation, not decoration.
-2. **Cognitive continuity.** Present concepts in an order that lets the reader
-   build a mental model incrementally. Keep dependencies and reasons close to
-   the code they explain.
-3. **Natural technical prose.** Comments and documentation should sound like one
-   engineer explaining something to another: concrete, accurate, calm, and free
-   of rhetorical filler.
+1. **Visual rhythm.** Line breaks, indentation, and grouping reveal structure.
+2. **Cognitive continuity.** Concepts arrive in an order that builds a model;
+   reasons stay close to the code.
+3. **Natural technical prose.** Concrete, accurate, calm, free of rhetorical
+   filler.
 
 Prefer a simple expression of a complex idea over a complex expression of a
 simple idea.
@@ -299,114 +291,45 @@ counts, comment counts, or readability scores as proxies for enjoyment.
 
 ## 6. Review heuristics
 
-Use these questions during review; do not turn them into a mechanical checklist
-in the generated artifact:
+When reviewing someone else's code, ask:
 
-- Can the reader see the program's major phases at a glance?
-- Does each paragraph of code express a coherent thought?
-- Does the next concept arrive when the reader is ready for it?
+- Can the reader see the major phases at a glance?
+- Does each paragraph of code express one thought?
 - Is any important dependency or invariant hidden far away?
-- Is a comment teaching something not apparent from the code?
-- Does the prose use concrete, stable language without filler?
-- Is the result simpler _to understand_, not merely shorter or more abstract?
-- Would an experienced maintainer enjoy reading this six months later?
+- Is the result simpler _to understand_, not merely shorter?
 
-When reviewing someone else's code, distinguish objective defects from stylistic
-preferences. Explain the reader cost of a suggested change instead of declaring
-one layout universally superior.
+Distinguish objective defects from stylistic preferences. Explain the reader
+cost of a suggestion instead of declaring one layout superior.
 
 ## 7. Anti-patterns
 
-**Comment wallpaper.** Every operation gets a comment; the reader must read the
-program twice.
-
-**Artificial breathing room.** Blank lines are inserted at fixed intervals
-rather than between ideas.
-
-**Premature literary abstraction.** Extra types, traits, helpers, or DSL layers
-are created to make a design appear elegant.
-
-**Compressed cleverness.** An intricate expression saves lines but increases the
-reader's mental working set.
-
-**AI ceremonial prose.** Repeated phrases such as "It is worth noting," "This
-function is responsible for," "Ensure proper," and "seamlessly."
-
-**False confidence.** Comments confidently explain design motives that were
-never verified.
-
-**Sterile uniformity.** Every function, paragraph, and comment is forced into
-the same size and cadence.
-
-**Documentation as duplication.** The same description appears in README, module
-docs, API docs, and inline comments without serving distinct readers.
+- **Comment wallpaper:** every operation gets a comment; the reader reads the
+  program twice.
+- **Artificial breathing room:** blank lines at fixed intervals instead of
+  between ideas.
+- **Premature literary abstraction:** extra types or layers to look elegant.
+- **Compressed cleverness:** an intricate expression that grows the reader's
+  working set.
+- **AI ceremonial prose:** "It is worth noting", "This function is responsible
+  for", "Ensure proper", "seamlessly".
+- **False confidence:** comments that explain motives never verified.
+- **Sterile uniformity:** every function and paragraph forced into the same
+  cadence.
+- **Documentation as duplication:** the same description in README, module docs,
+  API docs, and comments.
 
 ## 8. Calibrate to the author and repository
 
 Before changing an established codebase, read representative examples from it,
 especially files the maintainers consider exemplary. Infer preferences from
 actual choices, including exceptions; do not infer a rule from one snippet.
-
-Useful style references for this skill's initial calibration:
-
-- [`context-logger`](https://github.com/alekseysidorov/context-logger): scope
-  semantics, comments explaining invariants and recursive-logging hazards,
-  public API docs.
-- [`tower-http-client`](https://github.com/alekseysidorov/tower-http-client):
-  small public surface, modular HTTP client API, examples.
-- [`nix-devtools`](https://github.com/alekseysidorov/nix-devtools): explicit Nix
-  expression structure, short and expanded forms coexisting.
-- [`nixos-common-config`](https://github.com/alekseysidorov/nixos-common-config):
-  declarative composition, semantic grouping, explanatory architecture comments.
-- [`log`](https://github.com/rust-lang/log): compact conceptual public API with
-  extensive contracts and documentation.
-- [`hyper`](https://github.com/hyperium/hyper): contrasting example of
-  unavoidable protocol/state-machine complexity; useful for studying the limits
-  of formatting alone.
-
-These are **calibration examples, not universally validated gold standards**.
 Prefer the current repository's conventions to blindly copying another author's
 style.
 
+See [calibration references](references/calibration.md) for public examples.
+
 ## 9. Evidence and further reading
 
-The principles above combine empirical research, established software-writing
-practice, and editorial judgment. The studies below do **not** prove that one
-particular formatting style maximizes reading pleasure. They help identify
-measurable aspects of readability, comprehension, and comment quality;
-subjective enjoyment still needs direct evaluation with real readers.
-
-1. **Buse & Weimer (2010), _Learning a Metric for Code Readability_.** Empirical
-   model of perceived code readability. Useful for understanding measurable
-   visual features, with the limitation that perceived readability is not the
-   same as comprehension or enjoyment. https://doi.org/10.1109/TSE.2009.70
-2. **Miara et al. (1983), _Program Indentation and Comprehensibility_.** Classic
-   study of indentation and comprehension; context-dependent evidence rather
-   than a universal indentation prescription. https://doi.org/10.1145/182.358437
-3. **Knuth (1984), _Literate Programming_.** Foundational argument for treating
-   programs as explanations addressed to humans; inspiration, not a requirement
-   to use WEB-style literate programming. https://doi.org/10.1093/comjnl/27.2.97
-4. **Hu et al. (2022), _Practitioners' Expectations on Automated Code Comment
-   Generation_ (ICSE).** Interviews, survey, and literature review showing
-   practitioners care about additional information, concision, usage, and design
-   rationale. https://doi.org/10.1145/3510003.3510152
-5. **Katzy et al. (2025), _A Qualitative Investigation into LLM-Generated
-   Multilingual Code Comments and Automatic Evaluation Metrics_ (PROMISE).**
-   Taxonomy of errors in generated comments and limitations of automatic quality
-   metrics. https://doi.org/10.1145/3727582.3728683
-6. **Rust API Guidelines.** Practical conventions for predictable public Rust
-   APIs and documentation. https://rust-lang.github.io/api-guidelines/
-7. **Diátaxis.** A framework distinguishing tutorials, how-to guides, reference,
-   and explanation by reader need. https://diataxis.fr/
-8. **The Documentation System (NixOS).** Nix/NixOS documentation ecosystem and
-   module-option references for domain-specific calibration.
-   https://nixos.org/learn/
-
-### How to improve this skill
-
-Maintain a small corpus of before/after examples with explicit reasons. Prefer
-paired examples that preserve behavior and differ in structure or prose. Ask
-experienced readers to compare _ease of understanding_, _reading pleasure_, and
-_confidence in making a change_ separately. Record disagreements and exceptions.
-Update the principles when repeated evidence contradicts them; do not add new
-rules merely because they sound elegant.
+The principles combine empirical research, established practice, and editorial
+judgment. The studies and public references are in
+[evidence and further reading](references/evidence.md).
