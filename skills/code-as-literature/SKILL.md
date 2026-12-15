@@ -61,8 +61,10 @@ task, not an optional review the user has to request.
 6. **Check for AI tells.** Remove ceremonial openings, inflated claims, "Ensure
    proper", "seamlessly", "robust", "comprehensive", and repeated sentence
    shapes.
-7. **Check behavior.** Tests, public contracts, and formatter output are
-   unchanged, or the change is intentional and explained.
+7. **Check behavior and examples.** Tests, public contracts, and formatter
+   output are unchanged, or the change is intentional and explained. Code
+   examples are formatted as the formatter would produce them, and any stated
+   output matches what the code does.
 
 The work is done when the diff reads top to bottom without an unexplained stop,
 every comment adds knowledge and uses natural English, every blank line marks a
