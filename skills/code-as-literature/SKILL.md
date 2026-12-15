@@ -46,6 +46,37 @@ Optimize three distinct but related qualities:
 Prefer a simple expression of a complex idea over a complex expression of a
 simple idea.
 
+## Before you finish: the self-review gate
+
+Run this pass on your own diff before you call the work done. It is part of the
+task, not an optional review the user has to request.
+
+1. **Read the diff as a reader.** Start at the first changed line and read to
+   the end without filling in context from memory. Mark every place where you
+   stop, reread, or guess.
+2. **Check each comment.** Does it add knowledge the code does not? Is it one
+   idea per paragraph? Do the preposition and collocation sound like an engineer
+   wrote them?
+3. **Check each blank line.** Does it mark a real transition (prepare → execute,
+   validate → apply, happy path → recovery)? Remove decorative blank lines and
+   add missing ones at phase boundaries.
+4. **Check each boundary.** Does every new function, module, or file have one
+   reason to exist and one vocabulary? Would a reader know where to look for a
+   change?
+5. **Check the opening.** Does the first sentence of each document or comment
+   block state the point, not announce the section?
+6. **Check for AI tells.** Remove ceremonial openings, inflated claims, "Ensure
+   proper", "seamlessly", "robust", "comprehensive", and repeated sentence
+   shapes.
+7. **Check behavior.** Tests, public contracts, and formatter output are
+   unchanged, or the change is intentional and explained.
+
+The work is done when the diff reads top to bottom without a stop, every comment
+adds knowledge and uses natural English, every blank line marks a phase, every
+module boundary is semantic, and the first sentence of each document states the
+point. If any answer is no, fix it before you report. Do not wait for the user
+to ask for a review.
+
 ## 1. Compose code into readable units
 
 ### Let visual boundaries follow semantic boundaries
@@ -76,6 +107,23 @@ recovery.
   abstraction that is harder to follow.
 - Prefer a clear, visible data flow to clever chaining when intermediate steps
   matter.
+
+### Split modules at semantic boundaries
+
+A module boundary is a promise about what changes together. Split when:
+
+- the file has more than one reason to change, or its name needs "and";
+- it mixes domain layers (parsing, policy, I/O, presentation);
+- tests need unrelated fixtures, or a reader must jump across files to follow
+  one operation;
+- a concept has its own vocabulary and invariants that the rest of the file does
+  not share.
+
+Do not split to hit a line count. A cohesive 600-line module is easier to read
+than three 200-line modules that share state and pass it around. Keep the public
+surface small, name the module after the concept rather than the layer, and put
+its entry point where a reader will look first. In Rust, use `mod.rs` for a
+directory and split only when the boundary is semantic.
 
 ### Give concepts honest names
 
@@ -144,6 +192,32 @@ if let Some(top) = stack.top() {
 The second comment explains why reading only the top frame is valid. It protects
 an invariant rather than describing the `if`.
 
+### Paragraph the comment
+
+A comment block is prose. Give it a lead sentence, then one paragraph per idea.
+Use a blank comment line (`//`) between the fact and the reason, or between the
+constraint and its consequence. Do not write a ten-line `//` wall with three
+unrelated facts; split it or move the detail into the code.
+
+The same rule applies inside a code block: a blank line should mark a phase
+change, not a fixed interval. Group declarations, validation, transformation,
+side effects, and cleanup.
+
+### Use natural prepositions and collocations
+
+Prepositions are where mechanical prose shows. Write the phrase an engineer
+would say, not a literal translation:
+
+- `on the hot path`, `in the loop`, `at the boundary`, `in the file`;
+- `depends on`, `consists of`, `responsible for`, `different from`;
+- `write to the target`, `read from the source`, `compare with a reference`;
+- `by the worker` when the worker acts, `from the worker` when data originates
+  there.
+
+If the preposition feels arbitrary, read the sentence aloud and check the verb
+or noun it belongs to. Prefer the collocation already used in the repository. Do
+not alternate prepositions for variety; keep the same relation stable.
+
 ### Never fabricate rationale
 
 If a workaround looks unusual, inspect tests, blame/history, issues, and
@@ -162,6 +236,9 @@ uncertainty in the review discussion.
   longer sentences are justified when they carry an actual explanation.
 - Use causal language (`because`, `so`, `otherwise`, `unless`) when it reveals a
   real dependency.
+- Choose the preposition the verb governs. "Depends on", "consists of",
+  "responsible for", "different from"; do not translate prepositions from
+  another language.
 - Keep technical terminology stable. Repeating `scope` is better than
   alternating `scope`, `context`, and `environment` for stylistic variety.
 - Sound natural, not chatty. Avoid forced jokes, artificial warmth, grand
@@ -201,9 +278,10 @@ Keep examples executable or clearly marked as illustrative.
 A README should not read like a feature advertisement. Show the reader how the
 system thinks and how to use it correctly.
 
-## 5. Edit for pleasure, not just compliance
+## 5. The reader's pass in detail
 
-After producing correct code, perform a separate **reader's pass**:
+The gate above is the short version. When the change is large or the prose still
+feels mechanical, run the full pass:
 
 1. Read the file top to bottom without mentally filling in omitted context.
 2. Notice where your eye stops, where a sentence needs rereading, and where a
