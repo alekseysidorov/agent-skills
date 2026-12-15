@@ -115,12 +115,13 @@ or `Closed`. Do not invent variants such as `Complete` when the vocabulary says
 not a result.
 
 For a document that does not fit those types, the fallback is `🩶 Draft`,
-`💛 Review`, `💚 Accepted`, and `💔 Rejected`. Add only fields that are
-important for that document, such as `Decision`, `Scope`, `Revision`, or
-`Related`; do not add personal authorship or environment-specific metadata by
-default. Keep metadata cells to one sentence; put detail in the body. Do not
-retroactively rewrite journals, runbooks, or research notes merely to make
-metadata uniform.
+`💛 Review`, `💚 Accepted`, and `💔 Rejected`.
+
+Add only fields that are important for that document, such as `Decision`,
+`Scope`, `Revision`, or `Related`; do not add personal authorship or
+environment-specific metadata by default. Keep metadata cells to one sentence;
+put detail in the body. Do not retroactively rewrite journals, runbooks, or
+research notes merely to make metadata uniform.
 
 ## Document lifecycle
 

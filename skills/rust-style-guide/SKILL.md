@@ -175,6 +175,11 @@ Flag these unless the repository provides a concrete reason:
 - abstractions introduced only to reduce line count or imitate another
   language's design pattern.
 
+## References
+
+- [Workspace and lint baseline](references/workspace-baseline.md)
+- [Tests and invariants](references/tests-and-invariants.md)
+
 ## Source material
 
 - [Rust Style Guide](https://doc.rust-lang.org/style-guide/)

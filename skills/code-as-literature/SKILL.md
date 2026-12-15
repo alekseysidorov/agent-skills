@@ -55,8 +55,9 @@ task, not an optional review the user has to request.
 4. **Check each boundary.** Does every new function, module, or file have one
    reason to exist and one vocabulary? Would a reader know where to look for a
    change?
-5. **Check the opening.** Does the first sentence of each document or comment
-   block state the point, not announce the section?
+5. **Check the opening and the path.** Does the first sentence state the point?
+   Does every term appear before it is used? Does each heading cover only its
+   subject?
 6. **Check for AI tells.** Remove ceremonial openings, inflated claims, "Ensure
    proper", "seamlessly", "robust", "comprehensive", and repeated sentence
    shapes.
@@ -277,6 +278,12 @@ Keep examples executable or clearly marked as illustrative.
 
 A README should not read like a feature advertisement. Show the reader how the
 system thinks and how to use it correctly.
+
+A document is a path, not a pile of facts. Introduce a term before using it,
+keep each heading to its subject, and let each paragraph carry one idea. If a
+fact appears twice, keep the place where the reader needs it first and remove
+the other. A heading is a promise: caveats that do not belong to it need their
+own heading.
 
 ## 5. The reader's pass in detail
 
