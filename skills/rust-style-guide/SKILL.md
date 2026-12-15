@@ -23,39 +23,21 @@ Do not impose a workspace convention on a repository that has an explicit,
 working alternative. Do not hand-format code against `rustfmt`; change the
 structure when the formatted result is hard to understand.
 
-## Formatting profile
+## Formatting
 
 Use the repository's formatter configuration and run `cargo fmt --all` (or its
-checked-in equivalent) before review. The local Rust projects commonly use this
-shared profile:
+checked-in equivalent) before review. The formatter decides spacing, line width,
+import grouping, and wrapping; do not hand-format against it. Change the code
+structure when the formatted result is hard to read.
 
-```toml
-edition = "2024"
-unstable_features = true
-group_imports = "StdExternalCrate"
-imports_granularity = "Crate"
-comment_width = 100
-wrap_comments = true
-```
-
-Treat this as a preference, not a reason to change a project's edition or add
-nightly-only formatter options. Imports should be grouped as standard library,
-external/workspace crates, then `crate`/`self`/`super`; keep public re-exports
-with the external group when that is the repository convention.
-
-The default Rust style is the baseline: four-space indentation, approximately
-100-character lines, block indentation, trailing commas in multiline lists, and
-no trailing whitespace. Let the formatter decide mechanical details.
+The official Rust style is the baseline: four-space indentation, block
+indentation, trailing commas in multiline lists, and no trailing whitespace.
 
 ## Workspace and lint baseline
 
-Prefer a workspace with `resolver = "3"`, shared `workspace.package` fields
-(version, edition, rust-version, repository, license), central
-`workspace.dependencies`, and member crates inheriting fields plus
-`[lints] workspace = true`. Keep the lint baseline explicit unless the
-repository chooses otherwise: `unsafe_code = "forbid"`,
-`missing_debug_implementations = "warn"`, rustdoc
-`broken_intra_doc_links = "deny"`, and `clippy::pedantic = "warn"`.
+Follow the workspace's existing manifest, dependency, and lint layering; do not
+re-declare it per crate. See
+[workspace baseline](references/workspace-baseline.md) for a concrete profile.
 
 ## File and declaration structure
 
@@ -73,11 +55,10 @@ Keep a type and its primary `impl` adjacent. Put the important public API before
 private helpers. Within an `impl`, prefer associated constants, other associated
 functions, constructors, queries/accessors, then operations.
 
-Split modules at semantic boundaries, not at a line count. A cohesive module can
-run to several hundred lines; keep tiny helpers in the parent module instead of
-creating 20–50 line files. Use `mod.rs` as a small facade only when the
-repository uses that module layout; do not create files or layers just to
-satisfy a pattern.
+Split modules at semantic boundaries, not at a line count. Keep tiny helpers
+with their parent module instead of creating one-function files. Use `mod.rs` as
+a small facade only when the repository uses that module layout; do not create
+files or layers just to satisfy a pattern.
 
 ## Domain-first APIs
 
@@ -148,9 +129,9 @@ Treat external indices and arithmetic as untrusted until proven otherwise:
   would change behavior;
 - keep the validation next to the operation that relies on it.
 
-For a small binary format, a private cursor over `&[u8]` with `from_le_bytes` is
-simpler than a parser crate. Reach for a parser crate when the format has many
-nested shapes or needs a symmetric writer.
+For a small binary format, a private cursor over bytes is often simpler than a
+parser crate; details and trade-offs are in
+[parsing and tests](references/parsing-and-tests.md).
 
 Prefer safe Rust. When unsafe is necessary, isolate the boundary, state the
 invariant in a `SAFETY:` comment, and test the safe-facing contract. The crate's
@@ -163,8 +144,8 @@ Public API documentation explains the observable contract: inputs, outputs,
 errors, panics, ownership, ordering, feature gates, and representative usage.
 Use doctests for the critical path of a public library API so examples remain
 compilable. Comments should explain intent, invariants, constraints, or a
-non-obvious trade-off; do not narrate syntax. Concrete invariants worth a
-comment include counter order, negative zero, short reads, and limit semantics.
+non-obvious trade-off; do not narrate syntax. Concrete invariants such as
+ordering, signed zero, partial reads, or limit boundaries are worth a comment.
 Use blank lines as phase boundaries, not at fixed intervals.
 
 Name tests with the operation and condition, for example
@@ -173,11 +154,10 @@ near the implementation and integration tests under `tests/` using only the
 public interface. Test domain transitions, boundary behavior, atomicity, and
 error paths rather than private implementation shape.
 
-Use a table-driven test when one assertion runs over a homogeneous case list
-(open flags, formats, boundary values). Keep named tests when inputs or failure
-modes differ enough that a table would hide the intent. At an MSRV where
-`std::assert_matches!` is unstable, use the `assert_matches` crate or
-`assert!(matches!(...))`.
+Use a table-driven test when one assertion runs over a homogeneous case list.
+Keep named tests when inputs or failure modes differ enough that a table would
+hide the intent. MSRV-specific macro guidance is in
+[parsing and tests](references/parsing-and-tests.md).
 
 ## Review anti-patterns
 
