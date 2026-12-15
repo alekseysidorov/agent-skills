@@ -71,11 +71,11 @@ task, not an optional review the user has to request.
 7. **Check behavior.** Tests, public contracts, and formatter output are
    unchanged, or the change is intentional and explained.
 
-The work is done when the diff reads top to bottom without a stop, every comment
-adds knowledge and uses natural English, every blank line marks a phase, every
-module boundary is semantic, and the first sentence of each document states the
-point. If any answer is no, fix it before you report. Do not wait for the user
-to ask for a review.
+The work is done when the diff reads top to bottom without an unexplained stop,
+every comment adds knowledge and uses natural English, every blank line marks a
+phase, every module boundary is semantic, and the first sentence of each
+document states the point. If any answer is no, fix it before you report. Do not
+wait for the user to ask for a review.
 
 ## 1. Compose code into readable units
 
@@ -291,23 +291,10 @@ system thinks and how to use it correctly.
 
 ## 5. The reader's pass in detail
 
-The gate above is the short version. When the change is large or the prose still
-feels mechanical, run the full pass:
-
-1. Read the file top to bottom without mentally filling in omitted context.
-2. Notice where your eye stops, where a sentence needs rereading, and where a
-   concept arrives before its explanation.
-3. Check whether blank lines mark real transitions and whether adjacent lines
-   belong together.
-4. Ask whether every new name, helper, abstraction, and comment earns its cost.
-5. Read comments and documentation aloud in your head. Remove formulaic AI prose
-   and redundant explanations.
-6. Check that the document alternates orientation, detail, and examples
-   naturally rather than repeating a fixed template.
-7. Verify that the editorial changes preserve behavior, tests, public contracts,
-   and formatter output.
-
-The goal is **less friction**, not fewer characters. Do not optimize line
+The gate above is the short version. For a larger change, read the whole file
+rather than the diff and ask where the eye stops, whether a concept arrives
+before its explanation, and whether every new name and abstraction earns its
+cost. The goal is **less friction**, not fewer characters; do not optimize line
 counts, comment counts, or readability scores as proxies for enjoyment.
 
 ## 6. Review heuristics
