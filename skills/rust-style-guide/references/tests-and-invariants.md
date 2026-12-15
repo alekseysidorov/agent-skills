@@ -1,10 +1,4 @@
-# Parsing and tests
-
-## Small binary formats
-
-For a small binary format, a private cursor over `&[u8]` with `from_le_bytes` is
-often simpler than a parser crate. Reach for a parser crate when the format has
-many nested shapes or needs a symmetric writer.
+# Tests and invariants
 
 ## MSRV and test macros
 

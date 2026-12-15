@@ -9,6 +9,10 @@ Use this skill for Rust implementation, review, and refactoring. Optimize for
 code that is predictable to Rust developers, pleasant to read, and difficult to
 use incorrectly.
 
+Style is a design check: look for a pattern the domain already suggests, and for
+names, types, and structure that make the code explain itself. Prefer a
+self-documenting shape over a comment that explains a confusing one.
+
 ## Authority and precedence
 
 Apply guidance in this order:
@@ -129,10 +133,6 @@ Treat external indices and arithmetic as untrusted until proven otherwise:
   would change behavior;
 - keep the validation next to the operation that relies on it.
 
-For a small binary format, a private cursor over bytes is often simpler than a
-parser crate; details and trade-offs are in
-[parsing and tests](references/parsing-and-tests.md).
-
 Prefer safe Rust. When unsafe is necessary, isolate the boundary, state the
 invariant in a `SAFETY:` comment, and test the safe-facing contract. The crate's
 lint policy decides whether unsafe is forbidden; the skill does not override
@@ -157,7 +157,7 @@ error paths rather than private implementation shape.
 Use a table-driven test when one assertion runs over a homogeneous case list.
 Keep named tests when inputs or failure modes differ enough that a table would
 hide the intent. MSRV-specific macro guidance is in
-[parsing and tests](references/parsing-and-tests.md).
+[tests and invariants](references/tests-and-invariants.md).
 
 ## Review anti-patterns
 
