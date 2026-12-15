@@ -47,6 +47,16 @@ The default Rust style is the baseline: four-space indentation, approximately
 100-character lines, block indentation, trailing commas in multiline lists, and
 no trailing whitespace. Let the formatter decide mechanical details.
 
+## Workspace and lint baseline
+
+Prefer a workspace with `resolver = "3"`, shared `workspace.package` fields
+(version, edition, rust-version, repository, license), central
+`workspace.dependencies`, and member crates inheriting fields plus
+`[lints] workspace = true`. Keep the lint baseline explicit unless the
+repository chooses otherwise: `unsafe_code = "forbid"`,
+`missing_debug_implementations = "warn"`, rustdoc
+`broken_intra_doc_links = "deny"`, and `clippy::pedantic = "warn"`.
+
 ## File and declaration structure
 
 Keep a reader's path through a module stable:
@@ -63,8 +73,11 @@ Keep a type and its primary `impl` adjacent. Put the important public API before
 private helpers. Within an `impl`, prefer associated constants, other associated
 functions, constructors, queries/accessors, then operations.
 
-Use `mod.rs` as a small facade only when the repository uses that module layout;
-do not create files or layers just to satisfy a pattern.
+Split modules at semantic boundaries, not at a line count. A cohesive module can
+run to several hundred lines; keep tiny helpers in the parent module instead of
+creating 20–50 line files. Use `mod.rs` as a small facade only when the
+repository uses that module layout; do not create files or layers just to
+satisfy a pattern.
 
 ## Domain-first APIs
 
@@ -95,6 +108,10 @@ models or transparent newtypes. Prefer a constructor, query, transition, or
 builder over a getter/setter surface that merely mirrors storage. Do not mix
 visibility levels casually; if an invariant needs controlled access, expose a
 deliberate method.
+
+Avoid derived state that needs an inverse. Keep the source representation and
+classify on access; duplicate state only when the inverse is total and the saved
+work is measurable.
 
 ## Iterators, generics, and laziness
 
@@ -131,6 +148,10 @@ Treat external indices and arithmetic as untrusted until proven otherwise:
   would change behavior;
 - keep the validation next to the operation that relies on it.
 
+For a small binary format, a private cursor over `&[u8]` with `from_le_bytes` is
+simpler than a parser crate. Reach for a parser crate when the format has many
+nested shapes or needs a symmetric writer.
+
 Prefer safe Rust. When unsafe is necessary, isolate the boundary, state the
 invariant in a `SAFETY:` comment, and test the safe-facing contract. The crate's
 lint policy decides whether unsafe is forbidden; the skill does not override
@@ -142,13 +163,21 @@ Public API documentation explains the observable contract: inputs, outputs,
 errors, panics, ownership, ordering, feature gates, and representative usage.
 Use doctests for the critical path of a public library API so examples remain
 compilable. Comments should explain intent, invariants, constraints, or a
-non-obvious trade-off; do not narrate syntax.
+non-obvious trade-off; do not narrate syntax. Concrete invariants worth a
+comment include counter order, negative zero, short reads, and limit semantics.
+Use blank lines as phase boundaries, not at fixed intervals.
 
 Name tests with the operation and condition, for example
 `parse_rejects_duplicate_ids` or `first_free_id_uses_a_gap`. Keep unit tests
 near the implementation and integration tests under `tests/` using only the
 public interface. Test domain transitions, boundary behavior, atomicity, and
 error paths rather than private implementation shape.
+
+Use a table-driven test when one assertion runs over a homogeneous case list
+(open flags, formats, boundary values). Keep named tests when inputs or failure
+modes differ enough that a table would hide the intent. At an MSRV where
+`std::assert_matches!` is unstable, use the `assert_matches` crate or
+`assert!(matches!(...))`.
 
 ## Review anti-patterns
 
