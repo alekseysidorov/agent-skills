@@ -63,6 +63,22 @@ standalone files. Avoid broad renames unrelated to the change.
 - Empty blocks are `{ }`; one-expression closures are `{ expr }`. Format
   multi-line records without trailing commas.
 
+## Before you finish: the self-review gate
+
+1. **Check the data flow.** Does every stage transform a structured value, and
+   does the data stay structured until presentation?
+2. **Check the boundary.** Are inputs parsed once and typed? Are filesystem,
+   subprocess, and terminal effects isolated?
+3. **Check errors.** Does every expected failure use `error make` with `label`,
+   `help`, and `code`? Is no exit code swallowed?
+4. **Check the shape.** One transformation per line, bars at line start, no
+   redundant `$in`, no helper that only renames another command.
+5. **Check signatures and modules.** Exported commands are typed, have help
+   comments and `@example`, and the public API lives in `mod.nu`.
+6. **Check the formatter.** The file is formatter-stable and `nu --ide-check`
+   passes.
+7. **Check the run.** Exercise the script, not only its syntax.
+
 ## Verification
 
 Run `nu --ide-check` after edits and exercise the script, not only its syntax.
@@ -71,6 +87,17 @@ diagnostic output, see [debugging.md](references/debugging.md); for examples and
 errors, [patterns.md](references/patterns.md). Expanded rationale is in
 [principles.md](references/principles.md) and
 [formatting.md](references/formatting.md).
+
+## Review anti-patterns
+
+Flag these unless the repository provides a concrete reason:
+
+- imperative loops and accumulators where a pipeline expresses the data flow;
+- text kept as text where a table or record would carry the meaning;
+- `any` for an optional result instead of `oneof<T, nothing>`;
+- swallowed exit codes;
+- a helper that only renames another command;
+- broad renames unrelated to the change.
 
 ## Sources and related skills
 
