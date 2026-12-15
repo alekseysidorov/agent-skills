@@ -172,6 +172,8 @@ Flag these unless the repository provides a concrete reason:
 - boxed iterators in public APIs where a named iterator is practical;
 - custom iterator claims not backed by semantics;
 - comments that repeat the code or invent an unverified rationale;
+- a missing import or macro claim made without checking the crate root,
+  `#[macro_use]`, or re-exports;
 - abstractions introduced only to reduce line count or imitate another
   language's design pattern.
 
