@@ -107,6 +107,8 @@ recovery.
   abstraction that is harder to follow.
 - Prefer a clear, visible data flow to clever chaining when intermediate steps
   matter.
+- When two lists must stay in sync (headers and rows, fields and parsers),
+  derive one from the other or share a count; parallel lists drift.
 
 ### Split modules at semantic boundaries
 
@@ -123,7 +125,9 @@ Do not split to hit a line count. A cohesive 600-line module is easier to read
 than three 200-line modules that share state and pass it around. Keep the public
 surface small, name the module after the concept rather than the layer, and put
 its entry point where a reader will look first. In Rust, use `mod.rs` for a
-directory and split only when the boundary is semantic.
+directory and split only when the boundary is semantic. A semantic split usually
+lands around 500 lines; keep tiny helpers in the parent module instead of
+creating 20–50 line files.
 
 ### Give concepts honest names
 
@@ -138,7 +142,9 @@ directory and split only when the boundary is semantic.
 
 Use `rustfmt`, `nixfmt`, and other established formatters. They settle syntactic
 layout; they do not decide conceptual structure. Change the structure of the
-expression when necessary rather than fighting the formatter.
+expression when necessary rather than fighting the formatter. A short alias can
+be the right trade-off when a longer name breaks the formatter's line budget;
+move the table or expression out before renaming.
 
 ## 2. Write comments as preserved engineering knowledge
 
@@ -154,6 +160,8 @@ Prefer comments that explain:
 - What would break if someone changed the implementation in an apparently
   harmless way.
 - Where a non-obvious algorithm comes from and which assumptions it needs.
+- A concrete invariant such as counter order, negative zero, short reads, or
+  limit semantics.
 
 Avoid comments that:
 
@@ -239,6 +247,9 @@ uncertainty in the review discussion.
 - Choose the preposition the verb governs. "Depends on", "consists of",
   "responsible for", "different from"; do not translate prepositions from
   another language.
+- Write in one language. If the repository is English, keep comments and docs
+  English; mixed-language prompts can leak foreign-script artifacts into
+  generated text.
 - Keep technical terminology stable. Repeating `scope` is better than
   alternating `scope`, `context`, and `environment` for stylistic variety.
 - Sound natural, not chatty. Avoid forced jokes, artificial warmth, grand
