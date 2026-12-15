@@ -26,7 +26,9 @@ conventions.
 
 A design document describes the current system. A decision document explains why
 a durable choice was made. Research records evidence before that choice. Work
-context records the path taken.
+context records the path taken. Each fact has one owner: the decision states the
+commitment, the research states the evidence, the journal (work context) states
+the path. Link, don't copy.
 
 Keep these roles conceptually distinct even when a repository combines some of
 them in one document. Do not create a decision document merely because
@@ -77,6 +79,8 @@ After implementation:
 - Verify the QA conditions.
 - Describe the implemented system, not the abandoned plan.
 - Ensure the document does not claim behavior the code does not provide.
+- Name the revision, commit, or reference the document describes; when the code
+  moves on, update the document or mark the historical part.
 - Keep temporary investigation history in the project's existing work context,
   if it has one, rather than copying it into permanent documentation.
 
@@ -89,23 +93,48 @@ timeless references, runbooks, indexes, or descriptive documentation merely for
 visual uniformity:
 
 ```markdown
-| Field  | Value      |
-| ------ | ---------- |
-| Status | 🩶 Draft   |
-| Date   | 2026-09-30 |
-| Type   | Design     |
+| Field   | Value      |
+| ------- | ---------- |
+| Status  | 🩶 Draft   |
+| Created | 2026-09-30 |
+| Type    | Design     |
 ```
 
-`Date` is the default field for time-bound documents. Use `Status` only when the
-document has a meaningful decision or review lifecycle; journal entries normally
-need no status because their chronology and evidence are the source of truth.
-When status is appropriate, use a colored heart emoji together with a short text
-label. The default vocabulary is `🩶 Draft`, `💛 Review`, `💚 Accepted`, and
-`💔 Rejected`; preserve an established repository vocabulary when one exists.
+Use `Created` for when the document was written. Use `Date` only for an approval
+or review date; never put an approval date on a draft. Use `Status` only when
+the document has a meaningful decision or review lifecycle; journal entries
+normally need no status because their chronology and evidence are the source of
+truth.
+
+When status is appropriate, use the repository's exact status set for that
+document type. If the repository has no convention, use these defaults: a
+decision is `Draft`, `Approved`, `Superseded`, or `Deprecated`; research is
+`Draft`, `In progress`, or `Complete`; a journal is `Recorded`, `In progress`,
+or `Closed`. Do not invent variants such as `Complete` when the vocabulary says
+`Closed`. Keep `Status` and `Outcome` separate: a status is a lifecycle state,
+not a result.
+
+For a document that does not fit those types, the fallback is `🩶 Draft`,
+`💛 Review`, `💚 Accepted`, and `💔 Rejected`.
+
 Add only fields that are important for that document, such as `Decision`,
 `Scope`, `Revision`, or `Related`; do not add personal authorship or
-environment-specific metadata by default. Do not retroactively rewrite journals,
-runbooks, or research notes merely to make metadata uniform.
+environment-specific metadata by default. Keep metadata cells to one sentence;
+put detail in the body. Do not retroactively rewrite journals, runbooks, or
+research notes merely to make metadata uniform.
+
+## Document lifecycle
+
+Implementation may precede approval. A `Draft` can describe implemented
+behavior, but say so explicitly; do not mark it `Accepted` because the code
+exists.
+
+When a record is retired but its body still reads as current, put a one-line
+status warning under the header, not only at the end. Record status changes in a
+dated note; preserve the old status and the reason.
+
+When a new decision proposes a replacement, link both records and keep the old
+one in force until approval.
 
 ## Design document shape
 
