@@ -11,11 +11,12 @@ real semantic boundary.
 
 ## Authority and style
 
-Follow, in order: target repository instructions/config/CI; Nushell book and
-configured formatter; this skill; personal preference. Preserve a repository's
-working conventions. Check whether `.nu` is covered by its formatter; do not
-assume Topiary or treefmt support. Never fight the formatter—reshape code when
-its output is hard to read.
+Follow, in order: target repository instructions/config/CI; the Nushell book and
+configured formatter; this skill; personal preference. The book's Best Practices
+page is a work in progress, so treat it as a recommendation baseline rather than
+a binding spec. Preserve a repository's working conventions. Check whether `.nu`
+is covered by its formatter; do not assume Topiary or treefmt support. Never
+fight the formatter—reshape code when its output is hard to read.
 
 Without a repository-specific convention, follow the Nushell book: variables and
 parameters use `snake_case`, environment variables `SCREAMING_SNAKE_CASE`,
@@ -32,7 +33,11 @@ standalone files. Avoid broad renames unrelated to the change.
 - Type exported command inputs and outputs; parse untrusted input once. Use
   `oneof<T, nothing>`, not `any`, for optional results.
 - Isolate filesystem, subprocess, and terminal effects in thin wrappers. Keep
-  pure transformations pure, and never swallow a meaningful exit code.
+  pure transformations pure, and never swallow a meaningful exit code. Use
+  `try`/`catch` when the failure is expected and the catch recovers or returns
+  an explicit failure result; do not turn it into `null`.
+- Build external arguments as `list<string>` values and splat them into the
+  command (`^cargo build ...$flags`); do not assemble shell command strings.
 - Prefer simple readable code: one transformation per line, meaningful names, no
   redundant `$in`, no helper that only renames another command.
 - `error make` should include actionable `label`, `help`, and machine-readable
@@ -58,8 +63,9 @@ standalone files. Avoid broad renames unrelated to the change.
   exported through `mod.nu`.
 - Export implementation commands for testing; define the public API through
   `mod.nu`. A file-named command is `main`. Use `const` for static data.
-- Spell out flags (`save --force`, `print --stderr`); add short aliases only
-  when requested. Use `let x =`, never `let $x =`.
+- Prefer descriptive long flags. The book recommends offering both long and
+  short forms; add a short alias when it is clear, useful, and consistent with
+  the repository's CLI conventions. Use `let x =`, never `let $x =`.
 - Empty blocks are `{ }`; one-expression closures are `{ expr }`. Format
   multi-line records without trailing commas.
 
@@ -69,8 +75,9 @@ standalone files. Avoid broad renames unrelated to the change.
    does the data stay structured until presentation?
 2. **Check the boundary.** Are inputs parsed once and typed? Are filesystem,
    subprocess, and terminal effects isolated?
-3. **Check errors.** Does every expected failure use `error make` with `label`,
-   `help`, and `code`? Is no exit code swallowed?
+3. **Check errors.** Does every failure either propagate or get an explicit
+   recovery/result? Does `error make` include `label`, `help`, and `code` where
+   appropriate? Is no meaningful exit code swallowed?
 4. **Check the shape.** One transformation per line, bars at line start, no
    redundant `$in`, no helper that only renames another command.
 5. **Check signatures and modules.** Exported commands are typed, have help
@@ -102,6 +109,7 @@ Flag these unless the repository provides a concrete reason:
 ## Sources and related skills
 
 [Nushell book](https://www.nushell.sh/book/) ·
+[Best Practices](https://www.nushell.sh/book/style_guide.html) ·
 [Nushell cookbook](https://www.nushell.sh/cookbook/). Adapted from
 [`nushell-prophet/nushell-skills`](https://github.com/nushell-prophet/nushell-skills)
 (`nushell-style` 1.116.1), MIT-licensed.
